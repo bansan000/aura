@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AURA — Luxury & Performance Cars | Beverly Hills</title>
+<meta name="description" content="Explore AURA’s curated performance cars, compare financing scenarios and estimate your trade-in in a virtual Beverly Hills showroom.">
+<meta name="theme-color" content="#090b0f">
+<link rel="preload" href="assets/hero.jpg" as="image">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"AURA","description":"An interactive demonstration of a luxury automotive showroom.","inLanguage":"en-US"}</script>
+<script defer src="inventory.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#inventory">Skip to inventory</a>
+<div id="loader" aria-hidden="true">A U R A</div>
+<header>
+ <a class="logo" href="#home" aria-label="Aura home"><svg width="44" height="34" viewBox="0 0 52 38" fill="currentColor" aria-hidden="true"><path d="M0 36 23 1h6L8 36zm15 0L31 11l21 25h-9L31 21l-6 10h11l4 5Z"/></svg>AURA</a>
+ <nav id="nav" aria-label="Main"></nav>
+ <div class="tools">
+ <button id="saved" aria-label="Saved vehicles"><i class="regular">&#xf004;</i><b id="count">0</b></button>
+ <button id="theme" aria-label="Daylight theme" aria-pressed="false"><i class="regular">&#xf185;</i></button>
+ <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i>&#xf0c9;</i></button>
+ </div>
+ <div id="progress"></div>
+</header>
+<main>
+<section id="home" aria-label="Showroom">
+ <div class="scene"><img id="hero" src="assets/hero.jpg" fetchpriority="high" alt="Silver Porsche 911 GT3 under a shaft of daylight"></div>
+ <div class="intro">
+ <div class="eyebrow">Luxury automotive collection</div>
+ <h1>Drive Your<br><em>Dream Today</em><span>.</span></h1>
+ <p>Premium Quality Cars. Honest Prices. Exceptional Service.</p>
+ <div class="actions"><a class="btn primary" href="#inventory">Browse Inventory <i>&#xf061;</i></a><a class="btn" href="#contact"><i>&#xf095;</i> Contact Us</a></div>
+ </div>
+ <div class="base">
+ <div class="stats"><div><strong data-end="2500">2,500</strong>Cars Sold</div><div><strong data-end="1800">1,800</strong>Happy Customers</div><div><strong data-end="15">15</strong>Years of Experience</div></div>
+ <div class="spot"><div><small id="slide"></small><button id="spotName">Porsche 911 GT3</button></div><button class="round" data-step="-1" aria-label="Previous car">←</button><button class="round" data-step="1" aria-label="Next car">→</button></div>
+ </div>
+</section>
+<section id="inventory">
+ <div class="eyebrow">The showroom</div><h2>Vehicle inventory</h2>
+ <form id="filters"><input type="search" id="search" placeholder="Search vehicles" aria-label="Search vehicles"><select id="brand" aria-label="Brand"></select><select id="model" aria-label="Model"></select>
+ <select id="price" aria-label="Price range"><option value="">All prices</option><option value="0,100000">Under $100k</option><option value="100000,250000">$100k – $249,999</option><option value="250000,9999999">$250k and up</option></select>
+ <select id="fuel" aria-label="Fuel type"></select><select id="gear" aria-label="Transmission"></select><select id="status" aria-label="Availability"></select></form>
+ <div class="row"><p id="results" aria-live="polite"></p><button id="clear">Clear filters ↺</button></div>
+ <div class="grid" id="cars"></div><button class="btn center" id="more">Show all vehicles</button>
+ <p class="note">Illustrative listings and photos. Monthly estimates assume 20% down, 60 months and 6.5% APR, excluding taxes and fees.</p>
+</section>
+<section id="featured"><div class="eyebrow">Editor's selection</div><div class="row"><h2>Featured cars</h2><div class="actions"><button class="round" id="prev" aria-label="Previous feature">←</button><button class="round" id="next" aria-label="Next feature">→</button></div></div><div id="deck"></div></section>
+<section id="financing" class="split">
+ <div><div class="eyebrow">Payment planner</div><h2>Financing</h2><form id="loan"></form></div>
+ <div class="panel"><div class="ring"><div>Monthly estimate<strong id="monthly" aria-live="polite"></strong></div></div><div class="row"><span>● Principal</span><b id="principal"></b></div><div class="row"><span>○ Total interest</span><b id="interest"></b></div><div class="row"><span>Total loan payments</span><b id="total"></b></div><p class="note">Fixed-rate illustration. Excludes taxes and fees. No credit application or loan offer.</p></div>
+</section>
+<section id="trade-in" class="split"><div><div class="eyebrow">Your next chapter</div><h2>Trade-in estimate</h2><p>Get a starting range for your current car.</p><output id="valuation" aria-live="polite"></output><p class="note">This demo uses original price, age, mileage and condition. It does not check market data or assess photos.</p></div>
+<form id="trade" class="panel fields">
+<label class="wide">Make and model<input required pattern=".*\S.*" name="car" placeholder="Porsche Cayman"></label>
+<label>Model year<input type="number" required min="1980" name="year"></label><label>Mileage (mi)<input type="number" required min="0" max="999999" name="miles"></label>
+<label>Original price ($)<input type="number" required min="1000" max="10000000" name="msrp"></label>
+<label>Condition<select name="condition"><option value="1">Excellent</option><option value=".88">Good</option><option value=".7">Fair</option><option value=".45">Poor</option></select></label>
+<label class="wide">Optional photos · preview only, up to 4<input type="file" accept="image/*" multiple id="photos"></label><div class="wide" id="previews"></div><button class="primary btn wide">Estimate value</button></form></section>
+<section id="testimonials"><div class="eyebrow">Owner stories</div><div class="row"><h2>Testimonials</h2><button class="btn" id="pause">Pause</button></div><div id="reviews"></div><p class="note">Illustrative customer stories for the AURA demo.</p></section>
+<section id="about"><div class="split"><div><div class="eyebrow">About AURA</div><h2>Built around drivers.</h2><p>Our Beverly Hills showroom began in 2011 with two enthusiasts sharing a garage. Fifteen years and 2,500 deliveries later, every appointment still begins with the same question. What do you love driving?</p></div>
+<div class="pillars"><p><b>01 &nbsp; Considered selection</b>We review service records, paintwork and mechanical condition.</p><p><b>02 &nbsp; Transparent pricing</b>See a written breakdown before you decide.</p><p><b>03 &nbsp; Personal delivery</b>Your advisor walks you through every setting at handover.</p></div></div>
+<h3>Meet the team</h3><div class="grid" id="team"></div>
+<h3>Frequently asked questions</h3>
+<details><summary>Can I arrange a private viewing?</summary>Choose Contact Seller on a vehicle and include your preferred day and time in the inquiry.</details>
+<details><summary>What should I bring for a trade-in?</summary>Bring the title or lender payoff details, registration, service records and all keys for an in-person appraisal.</details>
+<details><summary>How do I compare monthly payments?</summary>Open a vehicle and choose Estimate payments. Adjust the down payment, term and interest rate to compare scenarios.</details>
+<details><summary>Where are my saved vehicles stored?</summary>Hearts save your selection in this browser when local storage is available. Clear it by unchecking each heart.</details></section>
+<section id="contact" class="split"><div><div class="eyebrow">Beverly Hills</div><h2>Contact us</h2>
+<p>AURA is a demonstration showroom. Vehicles, business details and staff are fictional. Forms prepare email drafts only.</p>
+<address>9500 Wilshire Blvd, Beverly Hills, CA 90212<br>Mon – Sat &nbsp; 9 AM – 6 PM PT · Sunday by appointment<br><a href="tel:+13105550148">+1 (310) 555-0148</a> · <a href="mailto:hello@aura.example">hello@aura.example</a></address>
+<div id="map"><a class="btn" href="https://maps.google.com/?q=9500+Wilshire+Blvd+Beverly+Hills+CA" target="_blank" rel="noopener">Open Google Maps ↗</a></div></div>
+<form id="inquiry" class="panel"><h3>Talk to an advisor</h3><label>Your name<input required pattern=".*\S.*" autocomplete="name" name="name"></label><label>Email<input required type="email" autocomplete="email" name="email"></label><label>Message<textarea name="message" required minlength="8" rows="5"></textarea></label><button class="btn primary">Create inquiry draft ↗</button></form></section>
+</main>
+<footer><div><b>A U R A &nbsp; © 2026</b><p>Demo showroom · <button id="privacy">Cookie settings</button></p><a href="https://www.facebook.com/sharer/sharer.php" id="share" aria-label="Share on Facebook"><i class="brands">&#xf09a;</i></a> &nbsp; <a href="https://wa.me/" id="wa" aria-label="Share on WhatsApp"><i class="brands">&#xf232;</i></a></div><form id="newsletter"><label>New arrivals newsletter · email request<input type="email" required name="email" placeholder="Your email address"></label><button class="btn">Draft signup ↗</button></form></footer>
+<aside id="cookies" hidden><p>Allow a preference cookie to remember your theme? Saved cars stay in local storage. No trackers.</p><button id="deny">Decline</button> <button class="btn primary" id="allow">Allow</button></aside>
+<div id="floating" hidden><a href="#home" class="round" aria-label="Back to top">↑</a><button class="round primary" id="chat" aria-label="Open concierge"><i class="regular">&#xf075;</i></button></div>
+<dialog aria-labelledby="title"><div class="row"><h3 id="title"></h3><button class="round" id="close" aria-label="Close">×</button></div><div id="content"></div></dialog>
+<div id="toast" role="status"></div>
+</body></html>
